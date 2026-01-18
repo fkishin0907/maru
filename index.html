@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>まるばつサウンドアプリ</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            margin-top: 80px;
+            background-color: #e0f7fa; /* 明るい水色 */
+        }
+        h1 {
+            color: #00796b;
+            margin-bottom: 50px;
+        }
+        .button-container {
+            display: flex; /* ボタンを横並びにする */
+            justify-content: center; /* 中央に配置 */
+            gap: 40px; /* ボタン間のスペース */
+        }
+        button {
+            width: 150px;
+            height: 150px;
+            font-size: 3rem;
+            font-weight: bold;
+            border-radius: 50%; /* 丸い形にする */
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+            color: white; /* 文字色 */
+        }
+        button:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* まるボタンの色 */
+        .maru-btn {
+            background-color: #4CAF50; /* 緑色 */
+        }
+        /* ばつボタンの色 */
+        .batsu-btn {
+            background-color: #F44336; /* 赤色 */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>まるばつサウンド</h1>
+
+    <div class="button-container">
+        <button class="maru-btn" onclick="playSound('maru')">〇</button>
+        <button class="batsu-btn" onclick="playSound('batsu')">✕</button>
+    </div>
+
+    <audio id="maruSound" src="https://soundeffect-lab.info/sound/anime/mp3/decision2.mp3" preload="auto"></audio>
+    <audio id="batsuSound" src="https://soundeffect-lab.info/sound/anime/mp3/wrong.mp3" preload="auto"></audio>
+
+    <script>
+        function playSound(type) {
+            let soundElement;
+            if (type === 'maru') {
+                soundElement = document.getElementById('maruSound');
+            } else if (type === 'batsu') {
+                soundElement = document.getElementById('batsuSound');
+            }
+
+            if (soundElement) {
+                // 音を最初から再生するために、一度停止してcurrentTimeを0にする
+                soundElement.pause();
+                soundElement.currentTime = 0;
+                soundElement.play(); // 音を再生
+            }
+        }
+    </script>
+
+</body>
+</html>
